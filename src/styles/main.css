@@ -1,0 +1,107 @@
+/* Pieza Mía · Taller de pedidos — colores y tipografía de la marca */
+:root {
+  --bg: #f5f3fa;
+  --surface: #fdfcff;
+  --surface-2: #ece8f5;
+  --ink: #1f1a2e;
+  --ink-2: #4a4560;
+  --line: #e2ddee;
+  --accent: #ff6a2b;
+  --accent-ink: #c2410c;
+  --ok: #0f766e;
+  --ok-bg: #ddf5f1;
+  --error: #b42318;
+  --error-bg: #fde8e6;
+  --radius: 16px;
+  --gap: 16px;
+  --display: 'Fredoka', 'Trebuchet MS', sans-serif;
+  --body: 'Nunito Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); }
+h1, h2 { font-family: var(--display); font-weight: 600; margin: 0; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.4rem; }
+
+/* barra superior: Flexbox */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px;
+  padding: 12px max(16px, 4vw); background: var(--ink); color: var(--bg);
+  position: sticky; top: 0; z-index: 10;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font: 700 1.4rem var(--display); }
+.brand b { color: var(--accent); }
+.topbar__nav { display: flex; gap: 20px; }
+.topbar__nav a { color: #d6d1e6; text-decoration: none; font-weight: 700; }
+.topbar__nav a:hover, .topbar__nav a:focus-visible { color: var(--accent); }
+.counter { margin: 0; background: var(--accent); color: var(--ink); font-weight: 800; padding: 4px 14px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+
+/* diseño general: formulario a la izquierda, pedidos a la derecha */
+.layout {
+  display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 24px; align-items: start;
+  max-width: 1280px; margin: 0 auto; padding: 24px max(16px, 4vw);
+}
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; position: sticky; top: 84px; }
+.panel__intro { color: var(--ink-2); margin: 4px 0 16px; }
+
+/* formulario: Flexbox */
+.form { display: flex; flex-direction: column; gap: 12px; }
+.form__row { display: flex; gap: 12px; }
+.form__row > .field { flex: 1; min-width: 0; }
+.form__row > .field--small { flex: 0 0 96px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+label { font-weight: 700; font-size: 0.92rem; }
+input, select {
+  font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line);
+  border-radius: 10px; padding: 8px 10px; width: 100%;
+}
+input:focus, select:focus { outline: none; border-color: var(--accent); }
+input.is-invalid, select.is-invalid { border-color: var(--error); background: var(--error-bg); }
+.field__error { margin: 0; min-height: 1.2em; font-size: 0.85rem; color: var(--error); font-weight: 600; }
+.form__footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.form__total { margin: 0; font-weight: 700; }
+.form__total output { font: 700 1.5rem var(--display); color: var(--accent-ink); }
+.form__status { margin: 0; padding: 0; border-radius: 10px; font-weight: 700; }
+.form__status.is-ok { padding: 10px 12px; background: var(--ok-bg); color: var(--ok); }
+.form__status.is-error { padding: 10px 12px; background: var(--error-bg); color: var(--error); }
+
+.btn { font: 800 1rem var(--body); border: none; border-radius: 12px; padding: 12px 18px; cursor: pointer; }
+.btn--primary { background: var(--accent); color: var(--ink); }
+.btn--primary:hover { background: #ff7f47; }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* pedidos: CSS Grid responsivo */
+.orders__head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.orders__sum { margin: 0; color: var(--ink-2); font-weight: 700; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--gap); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.card__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.badge { white-space: nowrap; background: var(--surface-2); color: var(--ink); font-size: 0.8rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+.card__date { white-space: nowrap; font-size: 0.85rem; color: var(--ink-2); font-weight: 700; }
+/* vista del nombre con los colores reales del pedido (base y letras) */
+.card__name {
+  margin: 0; text-align: center; font: 700 1.6rem var(--display); color: var(--text);
+  background: var(--base); border-radius: 12px; padding: 10px; overflow-wrap: anywhere;
+}
+.card__data { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.card__data dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-2); font-weight: 700; }
+.card__data dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.card__foot { margin-top: auto; text-align: right; font: 700 1.3rem var(--display); color: var(--accent-ink); }
+
+.empty { grid-column: 1 / -1; text-align: center; padding: 48px 16px; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--ink-2); }
+.empty__title { font: 600 1.2rem var(--display); color: var(--ink); margin: 0 0 4px; }
+
+.footer { text-align: center; color: var(--ink-2); font-size: 0.85rem; padding: 24px 16px; }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .topbar__nav { order: 3; width: 100%; }
+  .panel { position: static; }
+  .topbar { position: static; }
+}
+@media (max-width: 380px) {
+  .form__row { flex-direction: column; }
+  .form__row > .field--small { flex: 1 1 auto; }
+}

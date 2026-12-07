@@ -1,0 +1,67 @@
+[
+  {
+    "id": "dd50d3e3-252c-48d5-a3ed-35b319e75d2b",
+    "cliente": "Laura Beltrán",
+    "telefono": "6641234567",
+    "producto": "esfera",
+    "cantidad": 3,
+    "personalizado": "Beltrán",
+    "colorBase": "rojo",
+    "colorTexto": "blanco",
+    "entrega": "2026-12-03",
+    "total": 239,
+    "creado": "2026-12-01T06:03:58.887Z"
+  },
+  {
+    "id": "aaa45307-40bf-44b3-9331-f88b24222a08",
+    "cliente": "Mateo Ruiz",
+    "telefono": "6645551212",
+    "producto": "animalito",
+    "cantidad": 1,
+    "personalizado": "Mateo",
+    "colorBase": "azul",
+    "colorTexto": "blanco",
+    "entrega": "2026-12-02",
+    "total": 69,
+    "creado": "2026-12-01T06:03:59.301Z"
+  },
+  {
+    "id": "1cbe1529-5b52-45b6-9794-1080186d06a1",
+    "cliente": "Sofía Martínez",
+    "telefono": "6649870011",
+    "producto": "llavero",
+    "cantidad": 3,
+    "personalizado": "Sofía",
+    "colorBase": "naranja",
+    "colorTexto": "negro",
+    "entrega": "2026-12-05",
+    "total": 149,
+    "creado": "2026-12-01T06:03:59.460Z"
+  },
+  {
+    "id": "c753c3d9-58b5-4e5b-bb79-3fe6865a2fa5",
+    "cliente": "Ana Torres",
+    "telefono": "6643332211",
+    "producto": "combo",
+    "cantidad": 1,
+    "personalizado": "Ana",
+    "colorBase": "verde",
+    "colorTexto": "dorado",
+    "entrega": "2026-12-04",
+    "total": 129,
+    "creado": "2026-12-01T06:03:59.635Z"
+  },
+  {
+    "id": "1f97b8bd-0476-476f-9ed5-defdef7d23cc",
+    "cliente": "Diego Peña",
+    "telefono": "6641110099",
+    "producto": "llavero",
+    "cantidad": 2,
+    "personalizado": "Diego",
+    "colorBase": "rosa",
+    "colorTexto": "negro",
+    "entrega": "2026-12-06",
+    "total": 118,
+    "creado": "2026-12-01T06:03:59.803Z"
+  }
+]
